@@ -30,6 +30,17 @@ local function apply(st)
 	for name in pairs(st.min) do r[INDEX[name]] = 0 end
 	if st.max then r[INDEX[st.max]] = 9999 end
 	rt.mgr.ratio = r
+	st.applied = r
+end
+
+-- If the ratio changed since we last set it (mouse drag-resize, another plugin),
+-- adopt the new widths of the visible panes so a toggle doesn't snap them back.
+local function adopt(st)
+	local r, a = rt.mgr.ratio, st.applied
+	if not a or (r[1] == a[1] and r[2] == a[2] and r[3] == a[3]) then return end
+	for i = 1, 3 do
+		if r[i] ~= 0 and r[i] ~= 9999 then st.base[i] = r[i] end
+	end
 end
 
 local function load(st)
@@ -88,6 +99,7 @@ end
 local function entry(st, job)
 	job = type(job) == "string" and { args = { job } } or job
 	ensure(st)
+	adopt(st)
 	local act, to = string.match(job.args[1] or "", "^(%a+)-(%a+)$")
 
 	if act == "min" and INDEX[to] then

@@ -10,6 +10,9 @@ the next time you open it, until you toggle it back.
 - Hidden panes are saved to a small state file; maximised panes are not saved unless you ask (see `persist_max`)
 - Works against your own `[mgr] ratio`, so nothing you set in `yazi.toml` is lost
 - Several yazi windows share the same state: the last toggle wins
+- Keeps pane widths you set by dragging the borders with the mouse
+
+Requires yazi 26.8.15 or newer.
 
 ## Installation
 
