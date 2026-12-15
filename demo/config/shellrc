@@ -1,0 +1,2 @@
+# Minimal prompt for the demo shell.
+PS1='workspace $ '

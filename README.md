@@ -4,6 +4,8 @@ A drop-in replacement for [`toggle-pane`](https://github.com/yazi-rs/plugins/tre
 that **remembers which panes you hid**. Hide the parent pane, quit yazi, and it is still hidden
 the next time you open it, until you toggle it back.
 
+![remember-pane demo: Ctrl+B hides the parent pane, and it stays hidden after quitting and restarting yazi](demo/demo.gif)
+
 - Same actions as `toggle-pane`: `min-parent`, `min-current`, `min-preview`, `max-parent`, `max-current`, `max-preview`, plus `reset`
 - Hidden panes are saved to a small state file; maximised panes are not saved unless you ask (see `persist_max`)
 - Works against your own `[mgr] ratio`, so nothing you set in `yazi.toml` is lost

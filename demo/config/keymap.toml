@@ -1,0 +1,4 @@
+[mgr]
+prepend_keymap = [
+  { on = "<C-b>", run = "plugin remember-pane min-parent", desc = "Hide or show the parent pane" },
+]
